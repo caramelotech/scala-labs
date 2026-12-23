@@ -6,7 +6,7 @@ Orientações especializadas para agentes de IA trabalhando com este repositóri
 
 Este é o repositório de **conteúdo** do Scala Labs (Caramelo Tech):
 
-- **Conteúdo:** 100% em `notes/`, Markdown puro em português brasileiro, sem frontmatter
+- **Conteúdo publicado:** só o que está em `notes/`, Markdown puro em português brasileiro, sem frontmatter
 - **Publicação:** o repositório hub [labs](https://github.com/caramelotech/labs) busca as notas daqui e publica em `https://caramelotech.com.br/labs/scala/`
 - **Sem build de site:** não há dependências Node - apenas Markdown e exemplos Scala em `examples/`
 - **Seções:** ver "Seções de conteúdo" abaixo
@@ -33,7 +33,7 @@ Seções futuras previstas no roadmap (criar quando houver material para 2-3 not
 3. **Primeira linha = título:** comece o arquivo com `# Título da Nota` - o site usa esse H1 como título da página
 4. **Sem frontmatter:** escreva direto o Markdown
 
-Exemplo de nota nova (`notes/fundamentos/03-sintaxe.md`):
+Exemplo de nota nova (`notes/fundamentos/NN-sintaxe.md`):
 
 ```markdown
 # Sintaxe Básica
@@ -50,14 +50,15 @@ Conteúdo aqui...
    ```json
    { "label": "Título da Seção", "directory": "nova-secao" }
    ```
-3. Descreva o escopo da nova pasta em "Seções de conteúdo" e no `notes/index.md`
+3. Descreva o escopo da nova pasta em "Seções de conteúdo", no `notes/index.md` e na tabela "Conteúdo" do `README.md`
 
 ### Adicionar um exemplo de código
 
-1. Crie uma pasta em `examples/` com prefixo numérico: `examples/02-variaveis/`
+1. Crie uma pasta em `examples/` com prefixo numérico: `examples/NN-nome-do-conceito/`, com o próximo número livre
 2. Coloque o código em um arquivo `.scala` com um `@main` e as diretivas `//> using` necessárias (versão do Scala e dependências), e um `README.md` explicando objetivo, como executar e saída esperada
 3. Garanta que o exemplo roda com `scala run .` e está formatado com `scala fmt`
 4. Não versione `.scala-build/`, `.bsp/` nem `target/` (já estão no `.gitignore`)
+5. Adicione o exemplo à tabela de `examples/README.md`
 
 ## Regras de Conteúdo
 
@@ -65,19 +66,16 @@ Conteúdo aqui...
 - NÃO use `---` para separar seções (apenas para notas/atribuições no final do arquivo)
 - Apenas um `# H1` por arquivo, na primeira linha
 - Imagens ficam junto das notas e são referenciadas com caminho relativo em sintaxe Markdown: `![descrição](./assets/img.png)` - nunca `<img>` HTML nem caminho absoluto
-- Links para outras notas do site: caminho completo `/labs/scala/<secao>/<nota>/` (slug em minúsculas, igual ao nome da pasta)
+- Links para outras notas do site: caminho completo `/labs/scala/<pasta>/<arquivo-sem-.md>/`, com o prefixo numérico (ex: `/labs/scala/fundamentos/01-ambiente/`)
 - Blocos de código Scala usam a linguagem `scala` e a sintaxe do Scala 3 (indentação significativa, 2 espaços), como o `scalafmt` deixaria
 
 ## Publicação
 
 - Push em `main` alterando `notes/` ou `sidebar.json` dispara o workflow `notify-hub.yml`, que aciona o rebuild do site no hub
-- O workflow requer o secret `HUB_DISPATCH_TOKEN` configurado no repositório
-- Para validar como a nota fica no site, rode no clone do hub: `npm run fetch:local && npm run build`
+- Para validar como a nota fica no site, clone o hub ao lado deste repositório e rode nele: `npm install && npm run fetch:local && npm run build`
 
 ## Git Conventions
 
 - **NUNCA** fazer `git commit` ou `git push` automaticamente
 - Apenas executar comandos git quando explicitamente solicitado pelo usuário
 - Comunicar claramente o que será commitado antes de executar
-
-Para informações adicionais, ver o [README.md](README.md).
